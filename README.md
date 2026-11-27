@@ -1,61 +1,45 @@
-# Waqas Ahmad — PostgreSQL Performance Consultant
+# Waqas Ahmad: PostgreSQL Reliability Consultant
 
-**I help SaaS and Fintech companies running large PostgreSQL databases reduce cloud costs and dramatically improve performance.**
+I help SaaS and fintech teams reduce database risk, shorten recovery times, and control infrastructure cost as their PostgreSQL systems grow.
 
-### Recent Impact
-- **Reclaimed 8.5TB** of bloat from an 18TB PostgreSQL cluster → **$680/month AWS savings**
-- Reduced database operations by **57%** (1,760 → 760 ops per request)
-- Compressed backups from 18TB to 7.5TB using `pgBackRest`
-- Achieved **5+ months of 100% uptime** on a high-throughput fintech platform
-- Delivered **2000x query speedup** (2.1s → 1ms) using targeted indexing strategies
+🌐 [www.waqasdb.com](https://www.waqasdb.com) · 📧 consulting@waqasdb.com
 
----
+## Recent Engagement: 11 TB Production System (1 Primary + 2 Replicas, On-Prem)
 
-### Featured Projects
+| Business Concern | Outcome |
+|---|---|
+| Backups took too long to be reliable | Backup window cut from **72h to 9h** (8x faster) |
+| Recovery time was unproven | Full restore completed in about **11h** |
+| Backup storage cost | Backup footprint reduced **11 TB → 7.5 TB** (32% smaller) |
+| Risk of a replica outage taking down production | Safeguards added so a lagging replica is cut off and the primary stays online |
+| System in constant "emergency" behavior | Stabilized under write load through capacity and configuration changes |
+| Wasted storage and slow writes | **~250 GB reclaimed** by removing unused indexes, verified over a full month, with zero downtime |
+| Overloaded primary | Read traffic shifted to replicas with DevOps and developers |
 
-| Repository                              | Outcome                                      | Key Technologies                     |
-|-----------------------------------------|----------------------------------------------|--------------------------------------|
-| **[waqasdb-postgresql-toolkit](https://github.com/waqastarar883/waqasdb-postgresql-toolkit)** | Production toolkit to detect and reclaim bloat + analyze performance | PostgreSQL 14–17, Advanced SQL |
-| **[postgresql-10m-performance-demo](https://github.com/waqastarar883/postgresql-10m-performance-demo)** | 2000x query improvement (2.1s → 1ms) on 10 million records | BRIN Indexes, Query Rewriting, EXPLAIN ANALYZE |
-| **[bulletproof-fintech-ledger](https://github.com/waqastarar883/bulletproof-fintech-ledger)** | Prevents financial race conditions using pessimistic locking | NestJS, PostgreSQL, TypeORM |
+## How I Work
+1. **Read-only assessment first.** Nothing in production changes.
+2. **Prioritized findings** ranked by business impact, effort, and risk.
+3. **Clear plan** with rollback steps, which you can execute yourself or have me implement.
 
----
+## Lab Work (Own Test Environment, Not Client Data)
+- **Index strategy:** a 10M-row query went from 2,104 ms to 1 ms with a 99% smaller index. DDL and `EXPLAIN ANALYZE` output are in the repo.
+- **Online maintenance:** 47% of table space reclaimed with no downtime on a test workload (`pg_repack`).
+- **High availability:** automated failover restored writes in under 5 seconds in a simulated outage (Patroni + etcd).
 
-### Core Expertise
+## Featured Repositories
+| Repository | Purpose |
+|---|---|
+| **waqasdb-postgresql-toolkit** | Read-only PostgreSQL diagnostic toolkit (in progress). Being rebuilt module by module, with hand-written, individually tested SQL. |
+| **postgresql-10m-performance-demo** | Reproducible benchmark showing the impact of index strategy at scale |
+| **bulletproof-fintech-ledger** | Concurrency-safe financial ledger that prevents race conditions (NestJS, PostgreSQL, TypeORM) |
 
-- **PostgreSQL Performance Tuning** at scale (10TB–50TB+)
-- Bloat detection & zero-downtime space reclamation
-- Query optimization & index strategy
-- Cost optimization on AWS RDS & Aurora
-- High-throughput fintech systems (preventing double-spending, ensuring data integrity)
-- Backup optimization with `pgBackRest`
+## Currently
+Rebuilding the WaqasDB diagnostic toolkit one module at a time, testing every check against PostgreSQL 12–18 in my own lab.
 
-**Tools I use daily:** `pg_stat_statements`, `EXPLAIN (ANALYZE, BUFFERS)`, `auto_explain`, `pgBadger`, `pg_repack`, `check_postgres`, `pgBackRest`
+## Connect
+- Website: [www.waqasdb.com](https://www.waqasdb.com)
+- Email: consulting@waqasdb.com
+- LinkedIn: [linkedin.com/in/waqasdb](https://www.linkedin.com/in/waqasdb)
 
----
 
-### My Approach
-
-I don’t just tune queries — I systematically identify bottlenecks, prove impact with before/after metrics, and document everything for long-term maintainability.
-
-**Typical engagement flow:**
-1. Deep performance & cost audit
-2. Prioritized optimization roadmap
-3. Implementation + knowledge transfer
-4. Optional monthly retainer for continuous optimization
-
----
-
-### Let's Connect
-
-- **Website:** [waqasdb.com](https://waqasdb.com)
-- **Consulting Inquiries:** consulting@waqasdb.com
-- **Upwork Profile:** [Available on Upwork](https://www.upwork.com)
-- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/waqasdb/)
-
-Interested in reducing your PostgreSQL cloud spend or improving performance?  
-Feel free to open an issue on any repository or send me an email.
-
----
-
-**“Turning expensive, unstable databases into fast, cost-efficient systems.”**
+Interested in reducing risk or cost in your PostgreSQL setup? Send me a problem or a profile — I'll tell you what I'd look at first, at no charge.
